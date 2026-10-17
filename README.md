@@ -1,3 +1,7 @@
+<!-- forkable-card:start (added by apply_cards.py; re-run it to update) -->
+![Interview Toolkit: interview prep for QA/SDET roles, with runnable proof rather than bullet points](.github/assets/forkable-card.png)
+<!-- forkable-card:end -->
+
 # ForkableInterviewToolkit
 
 > Forkable interview prep + runnable proof, one project per stack. For SDETs who'd rather read code than flashcards ^_^

@@ -1,3 +1,7 @@
+<!-- forkable-card:start (added by apply_cards.py; re-run it to update) -->
+![Git & CI/CD Survival Guide: zero to interview-ready, taught through nine failures that actually happened](../../.github/assets/forkable-card-git-cicd-survival-guide.png)
+<!-- forkable-card:end -->
+
 <div align="center">
 
 # Git-CICD-Survival-Guide
