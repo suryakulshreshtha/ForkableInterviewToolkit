@@ -1,15 +1,15 @@
 # Core
-playwright==1.48.0
+playwright==1.66.0
 pytest==9.2.0
 pytest-playwright==0.10.0
 # Reads base_url from pytest.ini; pytest-playwright 0.10 no longer installs it
 pytest-base-url==2.1.0
 
 # Parallel execution
-pytest-xdist==3.6.1
+pytest-xdist==3.9.0
 
 # Reporting
-pytest-html==4.1.1
+pytest-html==4.2.0
 
 # BDD example
 pytest-bdd==9.0.1
@@ -18,7 +18,7 @@ pytest-bdd==9.0.1
 requests==2.34.2
 
 # Load testing example (runs against the LOCAL target app only)
-locust==2.31.6
+locust==2.48.0
 flask==3.1.3
 
 # Synthetic test data
