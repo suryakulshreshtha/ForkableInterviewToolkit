@@ -26,13 +26,13 @@
     "load:test": "tsx scripts/run-load-test.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.47.0",
+    "@playwright/test": "^1.66.0",
     "@types/express": "^4.17.21",
     "@types/node": "^20.14.0",
     "artillery": "^2.0.20",
     "express": "^4.19.2",
-    "playwright-bdd": "^9.2.0",
-    "tsx": "^4.16.0",
+    "playwright-bdd": "^9.2.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.5.0"
   }
 }
