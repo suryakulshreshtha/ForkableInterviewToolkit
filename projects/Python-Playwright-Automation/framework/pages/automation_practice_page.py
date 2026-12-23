@@ -10,6 +10,7 @@ and never touches a test.
 
 Run `python scripts/verify_selectors.py` to check every locator below in one pass.
 """
+
 from playwright.sync_api import FrameLocator, Locator, Page
 
 from framework.pages.base_page import BasePage

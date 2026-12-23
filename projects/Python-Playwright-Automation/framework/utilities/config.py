@@ -1,4 +1,5 @@
 """Central config. Everything overridable by environment variable, nothing hardcoded in tests."""
+
 import os
 
 # Public practice site, published for automation practice. See the responsible-use

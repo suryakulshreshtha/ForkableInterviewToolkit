@@ -3,6 +3,7 @@
 Demonstrates: Page Object usage, web-first assertions, and data-driven tests
 via @pytest.mark.parametrize.
 """
+
 import pytest
 from playwright.sync_api import expect
 
@@ -25,7 +26,11 @@ def test_static_dropdown(practice_page, value):
 @pytest.mark.ui
 def test_checkboxes_can_all_be_checked(practice_page):
     practice_page.check_all_checkboxes()
-    for box in (practice_page.checkbox_1, practice_page.checkbox_2, practice_page.checkbox_3):
+    for box in (
+        practice_page.checkbox_1,
+        practice_page.checkbox_2,
+        practice_page.checkbox_3,
+    ):
         expect(box).to_be_checked()
 
 

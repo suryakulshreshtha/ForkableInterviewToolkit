@@ -3,6 +3,7 @@
 Demonstrates reading structured data out of the DOM and asserting on it in Python,
 rather than trying to express the whole assertion in a selector.
 """
+
 import json
 import pathlib
 

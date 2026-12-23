@@ -6,6 +6,7 @@ not a separate framework to learn.
 
     pytest examples/bdd_pytest_bdd -v
 """
+
 from playwright.sync_api import expect
 from pytest_bdd import given, parsers, scenarios, then, when
 

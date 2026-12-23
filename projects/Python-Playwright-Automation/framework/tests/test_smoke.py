@@ -1,4 +1,5 @@
 """Smoke: the critical path. If these fail, don't bother reading the rest."""
+
 import re
 
 import pytest

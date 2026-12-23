@@ -1,0 +1,40 @@
+name: Workflow lint
+
+# Checks the GitHub Actions files themselves, whenever they change:
+#   actionlint - syntax, expressions, and (through shellcheck) the shell in run: steps
+#   zizmor     - security problems such as template injection, over-broad token
+#                permissions, unpinned actions and dangerous triggers
+# Both run offline, so the result depends only on the files in this commit.
+on:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+  pull_request:
+    paths: [".github/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: actionlint and zizmor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the linters (pinned in .github/workflow-lint/requirements.txt)
+        run: python -m pip install -r .github/workflow-lint/requirements.txt
+      - name: actionlint
+        run: actionlint -color
+      - name: zizmor
+        run: zizmor --offline --persona regular .github

@@ -5,6 +5,7 @@ everyone else) IP-banned. So the load-test target ships with the repo.
 
     python examples/locust_perf/local_target_app.py     # -> http://localhost:5000
 """
+
 import random
 import time
 

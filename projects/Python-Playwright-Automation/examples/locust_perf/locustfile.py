@@ -11,6 +11,7 @@ practice site or any third-party service you don't own.
     python examples/locust_perf/local_target_app.py          # terminal 1
     locust -f examples/locust_perf/locustfile.py             # terminal 2
 """
+
 import os
 import sys
 
@@ -43,9 +44,9 @@ def _guard_target_host(environment, **_kwargs):
 
 class ShopperUser(HttpUser):
     host = LOCAL_TARGET
-    wait_time = between(1, 3)          # think time between actions
+    wait_time = between(1, 3)  # think time between actions
 
-    @task(5)                            # 5x more common than checkout
+    @task(5)  # 5x more common than checkout
     def browse_product(self):
         self.client.get("/products/1", name="/products/[id]")
 
@@ -55,7 +56,7 @@ class ShopperUser(HttpUser):
             "/products/999", name="/products/[missing]", catch_response=True
         ) as resp:
             if resp.status_code == 404:
-                resp.success()          # a 404 is the expected outcome here
+                resp.success()  # a 404 is the expected outcome here
 
     @task(1)
     def checkout(self):

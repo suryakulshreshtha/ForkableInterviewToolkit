@@ -23,6 +23,8 @@ python scripts/verify_selectors.py
 pytest framework/tests -v
 ```
 
+CI also lints the project. To run the same check locally: `pip install -r requirements-dev.txt`, then `ruff check .` and `ruff format --check .`
+
 ---
 
 ## Layout

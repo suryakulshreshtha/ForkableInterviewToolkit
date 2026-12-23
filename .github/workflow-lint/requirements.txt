@@ -1,0 +1,5 @@
+# The workflow linters CI runs (.github/workflows/workflow-lint.yml), pinned so
+# every run checks the same way. Dependabot keeps these pins current.
+actionlint-py==1.7.12.25
+shellcheck-py==0.12.0.1
+zizmor==1.33.1

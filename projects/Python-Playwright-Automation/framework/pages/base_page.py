@@ -3,6 +3,7 @@
 Design rule for this framework: Page Objects expose ACTIONS and STATE.
 They never assert -- the test decides what is correct.
 """
+
 from playwright.sync_api import Page
 
 from framework.utilities.config import base_url

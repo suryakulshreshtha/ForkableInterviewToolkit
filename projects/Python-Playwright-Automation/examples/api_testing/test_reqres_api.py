@@ -3,6 +3,7 @@
 Uses reqres.in -- a free, public, purpose-built mock REST API. No auth, no real
 data, no rate-limit abuse. Run with:  pytest examples/api_testing -v
 """
+
 import pytest
 import requests
 

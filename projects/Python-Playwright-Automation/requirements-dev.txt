@@ -1,0 +1,3 @@
+# Everything the project needs, plus the linter CI runs. Dependabot keeps both current.
+-r requirements.txt
+ruff==0.17.8

@@ -3,6 +3,7 @@
 Demonstrates Playwright's event-driven model, which is fundamentally different
 from Selenium's switchTo(): you register a handler BEFORE the triggering action.
 """
+
 import pytest
 from playwright.sync_api import expect
 
@@ -30,7 +31,7 @@ def test_confirm_dialog_can_be_dismissed(practice_page):
 
     def on_dialog(dialog):
         captured["type"] = dialog.type
-        dialog.dismiss()          # click Cancel
+        dialog.dismiss()  # click Cancel
 
     practice_page.page.on("dialog", on_dialog)
     practice_page.trigger_confirm("SdetSurya")

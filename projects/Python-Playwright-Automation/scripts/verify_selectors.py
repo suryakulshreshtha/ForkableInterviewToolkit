@@ -9,6 +9,7 @@ the problem is your code or the site's markup.
 
 Exit code 0 = all locators resolved. 1 = at least one is missing.
 """
+
 import pathlib
 import sys
 
@@ -20,22 +21,22 @@ from framework.utilities.config import base_url  # noqa: E402
 
 # (label, selector, expected_minimum_count)
 CHECKS = [
-    ("radio buttons",        "input[name='radioButton']", 3),
-    ("autocomplete input",   "#autocomplete",             1),
-    ("static dropdown",      "#dropdown-class-example",   1),
-    ("checkbox 1",           "#checkBoxOption1",          1),
-    ("checkbox 2",           "#checkBoxOption2",          1),
-    ("checkbox 3",           "#checkBoxOption3",          1),
-    ("alert name input",     "#name",                     1),
-    ("alert button",         "#alertbtn",                 1),
-    ("confirm button",       "#confirmbtn",               1),
-    ("open-tab link",        "#opentab",                  1),
-    ("open-window button",   "#openwindow",               1),
-    ("displayed text",       "#displayed-text",           1),
-    ("hide button",          "#hide-textbox",             1),
-    ("show button",          "#show-textbox",             1),
-    ("mouse hover trigger",  "#mousehover",               1),
-    ("courses iframe",       "#courses-iframe",           1),
+    ("radio buttons", "input[name='radioButton']", 3),
+    ("autocomplete input", "#autocomplete", 1),
+    ("static dropdown", "#dropdown-class-example", 1),
+    ("checkbox 1", "#checkBoxOption1", 1),
+    ("checkbox 2", "#checkBoxOption2", 1),
+    ("checkbox 3", "#checkBoxOption3", 1),
+    ("alert name input", "#name", 1),
+    ("alert button", "#alertbtn", 1),
+    ("confirm button", "#confirmbtn", 1),
+    ("open-tab link", "#opentab", 1),
+    ("open-window button", "#openwindow", 1),
+    ("displayed text", "#displayed-text", 1),
+    ("hide button", "#hide-textbox", 1),
+    ("show button", "#show-textbox", 1),
+    ("mouse hover trigger", "#mousehover", 1),
+    ("courses iframe", "#courses-iframe", 1),
 ]
 
 GREEN, RED, YELLOW, RESET = "\033[92m", "\033[91m", "\033[93m", "\033[0m"
@@ -60,19 +61,26 @@ def main() -> int:
                 failures.append((label, selector))
 
         # Header-text-filtered tables (resilient locators, no id dependency)
-        for label, needle in [("courses table", "Instructor"), ("amount table", "Amount")]:
+        for label, needle in [
+            ("courses table", "Instructor"),
+            ("amount table", "Amount"),
+        ]:
             count = page.locator("table").filter(has_text=needle).count()
             ok = count >= 1
             mark = f"{GREEN}PASS{RESET}" if ok else f"{YELLOW}WARN{RESET}"
-            print(f"  [{mark}] {label:<22} {'table has_text=' + needle:<28} found={count}")
+            print(
+                f"  [{mark}] {label:<22} {'table has_text=' + needle:<28} found={count}"
+            )
 
         browser.close()
 
     print("-" * 62)
     if failures:
-        print(f"{RED}{len(failures)} locator(s) failed.{RESET} "
-              f"Update framework/pages/automation_practice_page.py -- "
-              f"selectors live in that one file by design.\n")
+        print(
+            f"{RED}{len(failures)} locator(s) failed.{RESET} "
+            f"Update framework/pages/automation_practice_page.py -- "
+            f"selectors live in that one file by design.\n"
+        )
         return 1
 
     print(f"{GREEN}All locators resolved.{RESET}\n")

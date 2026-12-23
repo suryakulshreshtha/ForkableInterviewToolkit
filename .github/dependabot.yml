@@ -1,0 +1,49 @@
+# Dependabot opens a pull request when a dependency has a newer release.
+# Minor and patch updates arrive grouped, majors one at a time, and nothing
+# is proposed until a release is 7 days old (cooldown), so a broken or
+# withdrawn release rarely reaches a PR.
+version: 2
+updates:
+  # The Python project's requirements.txt.
+  - package-ecosystem: "pip"
+    directory: "/projects/Python-Playwright-Automation"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip-minor-and-patch:
+        update-types: ["minor", "patch"]
+    cooldown:
+      default-days: 7
+
+  # The TypeScript project's package.json.
+  - package-ecosystem: "npm"
+    directory: "/projects/TypeScript-Playwright-Automation"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    cooldown:
+      default-days: 7
+
+  # The actions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
+
+  # The pinned workflow linters (.github/workflow-lint/requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/.github/workflow-lint"
+    schedule:
+      interval: "monthly"
+    groups:
+      workflow-linters:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
